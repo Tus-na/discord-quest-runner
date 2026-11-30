@@ -20,14 +20,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile timer executable
+        shell: pwsh
         run: |
-          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:base_timer.exe src/timer.cs
+          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:base_timer.exe src\timer.cs
+          if ($LASTEXITCODE -ne 0) { throw "Compilation failed" }
 
       - name: Generate and push orphan branches
         shell: pwsh
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
           $games = Get-Content -Raw -Path "games.json" | ConvertFrom-Json
           foreach ($game in $games) {
@@ -50,6 +52,10 @@ jobs:
               git init -b $branch
               git add .
               git commit -m "chore: update executable for $branch"
+              if ($LASTEXITCODE -ne 0) {
+                  Pop-Location
+                  throw "Failed to commit branch $branch"
+              }
               git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
               git push -f origin $branch
               if ($LASTEXITCODE -ne 0) {
