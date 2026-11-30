@@ -6,11 +6,21 @@ Công cụ siêu nhẹ (~6 KB) giúp giả lập tiến trình game trên Window
 
 ## Cách sử dụng
 
+### Cách 1: Tải nhánh theo từng game trên GitHub
 1. Chuyển sang **Branch** tương ứng với tựa game của Quest (ví dụ: `valorant`, `genshin-impact`).
 2. Bấm **Code** → **Download ZIP** và giải nén ra máy.
 3. Giữ nguyên cấu trúc thư mục bên trong và chạy file `.exe`.
 4. Một cửa sổ đếm ngược `15:00` sẽ hiện ra và tự động đóng khi hết giờ (bạn cũng có thể bấm `X` để tắt sớm bất cứ lúc nào).
    - Tuỳ chọn: có thể truyền số phút qua tham số dòng lệnh, ví dụ `VALORANT-Win64-Shipping.exe 30`.
+
+### Cách 2: Chạy trực tiếp bằng Launcher cục bộ (tự tra Discord `detectable` API)
+Nếu bạn đã clone/tải nhánh `main` về máy Windows, chỉ cần mở đúp **`run-quest.bat`** (hoặc chạy `scripts/run-quest.ps1`):
+- Nhập tên game của Quest (ví dụ: `Valorant`, `Where Winds Meet`).
+- Script tự tra cứu danh sách game công khai của Discord (`https://discord.com/api/v9/applications/detectable`), biên dịch `src/timer.cs`, tạo đúng thư mục + file `.exe` trong `%TEMP%`, chạy đếm ngược và tự động dọn dẹp sau khi đóng.
+- Hỗ trợ truyền tham số nhanh qua PowerShell:
+  ```powershell
+  .\scripts\run-quest.ps1 -Game "Valorant" -Minutes 15
+  ```
 
 ## Tính minh bạch & Bảo mật
 
