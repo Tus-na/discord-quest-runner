@@ -1,0 +1,499 @@
+[
+  {
+    "branch": "aion-2",
+    "exe_path": "AION 2/AION2.exe"
+  },
+  {
+    "branch": "albion-online",
+    "exe_path": "Albion-Online.exe"
+  },
+  {
+    "branch": "asphalt-legends",
+    "exe_path": "Asphalt 9 Legends/Asphalt9_Steam_x64_rtl.exe"
+  },
+  {
+    "branch": "aniimo",
+    "exe_path": "Aniimo/Aniimo.exe"
+  },
+  {
+    "branch": "apex-legends",
+    "exe_path": "Apex Legends/r5apex.exe"
+  },
+  {
+    "branch": "arc-raiders",
+    "exe_path": [
+      "Arc Raiders/PioneerGame.exe",
+      "Win64/PioneerGame.exe"
+    ]
+  },
+  {
+    "branch": "arena-breakout-infinite",
+    "exe_path": "Win64/UAGame.exe"
+  },
+  {
+    "branch": "arkheron",
+    "exe_path": "Arkheron/Arkheron.exe"
+  },
+  {
+    "branch": "arknights-endfield",
+    "exe_path": "EndField Game/Endfield.exe"
+  },
+  {
+    "branch": "assassin-s-creed-black-flag-resynced",
+    "exe_path": "Assassin's Creed Black Flag Resynced/ACBlackFlag.exe"
+  },
+  {
+    "branch": "battlefield-6",
+    "exe_path": "Battlefield 6/bf6.exe"
+  },
+  {
+    "branch": "blue-protocol-star-resonance",
+    "exe_path": "bpsr/BPSR_STEAM.exe"
+  },
+  {
+    "branch": "call-of-duty",
+    "exe_path": [
+      "Call of Duty/_retail_/cod.exe",
+      "Call of Duty HQ/cod.exe",
+      "Call of Duty/_retail_/bootstrapper.exe"
+    ]
+  },
+  {
+    "branch": "call-of-duty-ghosts",
+    "exe_path": [
+      "Call of Duty Ghosts/iw6sp64_ship.exe",
+      "Call of Duty Ghosts/iw6mp64_ship.exe"
+    ]
+  },
+  {
+    "branch": "call-of-duty-modern-warfare",
+    "exe_path": "Call of Duty Modern Warfare/ModernWarfare.exe"
+  },
+  {
+    "branch": "call-of-duty-modern-warfare-remastered",
+    "exe_path": [
+      "Call of Duty Modern Warfare Remastered/h1_sp64_ship.exe",
+      "Call of Duty Modern Warfare Remastered/h1_mp64_ship.exe"
+    ]
+  },
+  {
+    "branch": "call-of-duty-4-modern-warfare-2007",
+    "exe_path": [
+      "Call of Duty 4 - Modern Warfare/iw3sp.exe",
+      "Call of Duty 4 - Modern Warfare/iw3mp.exe",
+      "Call of Duty 4/iw3sp.exe",
+      "Call of Duty 4/iw3mp.exe"
+    ]
+  },
+  {
+    "branch": "call-of-duty-modern-warfare-2",
+    "exe_path": [
+      "Call of Duty Modern Warfare 2/iw4sp.exe",
+      "Call of Duty Modern Warfare 2/iw4mp.exe"
+    ]
+  },
+  {
+    "branch": "call-of-duty-modern-warfare-3",
+    "exe_path": [
+      "Call of Duty Modern Warfare 3/iw5sp.exe",
+      "Call of Duty Modern Warfare 3/iw5mp.exe"
+    ]
+  },
+  {
+    "branch": "call-of-duty-modern-warfare-4",
+    "exe_path": [
+      "Call of Duty Modern Warfare IV/cod26-cod.exe",
+      "Call of Duty Modern Warfare 4/sp26-cod.exe"
+    ]
+  },
+  {
+    "branch": "comet-browser",
+    "exe_path": "Comet/Perplexity/Comet/Application/comet.exe"
+  },
+  {
+    "branch": "clive-barker-s-hellraiser-revival",
+    "exe_path": "win64/hellraiser-win64-shipping.exe"
+  },
+  {
+    "branch": "delta-force",
+    "exe_path": "Win64/DeltaForceClient-Win64-Shipping.exe"
+  },
+  {
+    "branch": "deadzone-rogue-2",
+    "exe_path": "Win64/deadzone2steam.exe"
+  },
+  {
+    "branch": "destiny-2",
+    "exe_path": "Destiny 2/destiny2.exe"
+  },
+  {
+    "branch": "dragon-age-the-veilguard",
+    "exe_path": "Dragon Age The Veilguard/Dragon Age The Veilguard.exe"
+  },
+  {
+    "branch": "dragon-s-dogma-2",
+    "exe_path": "Dragons Dogma 2/DD2.exe"
+  },
+  {
+    "branch": "dragon-s-dogma-dark-arisen",
+    "exe_path": "Dragons Dogma Dark Arisen/DDDA.exe"
+  },
+  {
+    "branch": "dragonheir-silent-gods",
+    "exe_path": "Dragonheir Silent Gods/Dragonheir.exe"
+  },
+  {
+    "branch": "duet-night-abyss",
+    "exe_path": "Duet Night Abyss/EM-Win64-Shipping.exe"
+  },
+  {
+    "branch": "ea-sports-fc-26",
+    "exe_path": "EA SPORTS FC 26/FC26.exe"
+  },
+  {
+    "branch": "ea-sports-fc-27",
+    "exe_path": "EA SPORTS FC 27/fc27.exe"
+  },
+  {
+    "branch": "empulse",
+    "exe_path": "Win64/OrionClient-Win64-Shipping.exe"
+  },
+  {
+    "branch": "enginefall",
+    "exe_path": "Win64/ColtraneClient-Win64-Shipping.exe"
+  },
+  {
+    "branch": "escape-the-backrooms",
+    "exe_path": "Win64/Backrooms-Win64-Shipping.exe"
+  },
+  {
+    "branch": "eve-online",
+    "exe_path": "Eve Online/exefile.exe"
+  },
+  {
+    "branch": "fallout-4",
+    "exe_path": [
+      "Fallout 4/Fallout4.exe",
+      "Win64/fallout4.exe"
+    ]
+  },
+  {
+    "branch": "fallout-76",
+    "exe_path": "Fallout76/Fallout76.exe"
+  },
+  {
+    "branch": "final-fantasy-xiv-online",
+    "exe_path": [
+      "boot/ffxivboot.exe",
+      "game/ffxiv_dx11.exe"
+    ]
+  },
+  {
+    "branch": "fortnite",
+    "exe_path": "Win64/FortniteClient-Win64-Shipping.exe"
+  },
+  {
+    "branch": "genshin-impact",
+    "exe_path": "Genshin Impact game/GenshinImpact.exe"
+  },
+  {
+    "branch": "gearup",
+    "exe_path": "Gearup_ball.exe"
+  },
+  {
+    "branch": "goals",
+    "exe_path": "GOALS/Game/Binaries/Win64/Goals.exe"
+  },
+  {
+    "branch": "goddess-of-victory-nikke",
+    "exe_path": "NIKKE/NIKKE/Game/nikke.exe"
+  },
+  {
+    "branch": "gravebound",
+    "exe_path": "Gravebound/Gravebound.exe"
+  },
+  {
+    "branch": "grounded-2",
+    "exe_path": "WinGRTS/Grounded2-WinGRTS-Shipping.exe"
+  },
+  {
+    "branch": "helldivers-2",
+    "exe_path": "Helldivers 2/bin/helldivers2.exe"
+  },
+  {
+    "branch": "highguard",
+    "exe_path": "Win64/HighguardClient-Win64-Shipping.exe"
+  },
+  {
+    "branch": "honkai-star-rail",
+    "exe_path": "Games/StarRail.exe"
+  },
+  {
+    "branch": "hunt-showdown-1896",
+    "exe_path": "win_x64/HuntGame.exe"
+  },
+  {
+    "branch": "kritika",
+    "exe_path": "Win64/jf.exe"
+  },
+  {
+    "branch": "league-of-legends",
+    "exe_path": "Game/League of Legends.exe"
+  },
+  {
+    "branch": "maplestory",
+    "exe_path": [
+      "MapleStory/MapleStory.exe",
+      "appdata/MapleStory.exe",
+      "MSCW/MapleStory.exe",
+      "MapleStory Worlds/MapleStoryWorlds.exe"
+    ]
+  },
+  {
+    "branch": "march-of-giants",
+    "exe_path": [
+      "Win64/TheLineClient-Win64-Shipping.exe",
+      "March of Giants/TheLineClient.exe"
+    ]
+  },
+  {
+    "branch": "marvel-rivals",
+    "exe_path": [
+      "MarvelRivals/MarvelRivals_Launcher.exe",
+      "Win64/Marvel-Win64-Shipping.exe"
+    ]
+  },
+  {
+    "branch": "marvel-snap",
+    "exe_path": "MARVEL SNAP/SNAP.exe"
+  },
+  {
+    "branch": "marvel-tokon-fighting-souls",
+    "exe_path": "Win64/MTFSSteam-Win64-Shipping.exe"
+  },
+  {
+    "branch": "monster-hunter-stories",
+    "exe_path": "Monster Hunter Stories/MHST.exe"
+  },
+  {
+    "branch": "monster-hunter-wilds",
+    "exe_path": "MonsterHunterWilds/MonsterHunterWilds.exe"
+  },
+  {
+    "branch": "mozilla-firefox",
+    "exe_path": "Mozilla Firefox/firefox.exe"
+  },
+  {
+    "branch": "nekome-nazi-hunter",
+    "exe_path": "Win64/nekomedemo.exe"
+  },
+  {
+    "branch": "nte-neverness-to-everness",
+    "exe_path": "Win64/HTGame.exe"
+  },
+  {
+    "branch": "oldschool-runescape",
+    "exe_path": "win64/osclient.exe"
+  },
+  {
+    "branch": "once-human",
+    "exe_path": "Once Human/ONCE_HUMAN.exe"
+  },
+  {
+    "branch": "onimusha-way-of-the-sword",
+    "exe_path": "OnimushaWotS_Demo/OnimushaWotS_Demo.exe"
+  },
+  {
+    "branch": "opera",
+    "exe_path": "Opera GX/opera.exe"
+  },
+  {
+    "branch": "path-of-exile-2",
+    "exe_path": "Path of Exile 2/pathofexile.exe"
+  },
+  {
+    "branch": "pubg-battlegrounds",
+    "exe_path": "Win64/TslGame.exe"
+  },
+  {
+    "branch": "pragmata",
+    "exe_path": "PRAGMATA SKETCHBOOK/PRAGMATA_SKETCHBOOK.exe"
+  },
+  {
+    "branch": "raid-shadow-legends",
+    "exe_path": [
+      "RAID Shadow Legends/Raid.exe",
+      "build/Raid.exe"
+    ]
+  },
+  {
+    "branch": "ragnarok-the-new-world",
+    "exe_path": "roworld/game.exe"
+  },
+  {
+    "branch": "resident-evil-hd-remaster",
+    "exe_path": "Resident Evil Biohazard HD REMASTER/bhd.exe"
+  },
+  {
+    "branch": "resident-evil-revelations-2",
+    "exe_path": "Resident Evil Revelations 2/rerev2.exe"
+  },
+  {
+    "branch": "resident-evil-requiem",
+    "exe_path": "RESIDENT EVIL requiem BIOHAZARD requiem/re9.exe"
+  },
+  {
+    "branch": "resident-evil-0",
+    "exe_path": "Resident Evil 0/re0hd.exe"
+  },
+  {
+    "branch": "resident-evil-3",
+    "exe_path": "RE3/re3.exe"
+  },
+  {
+    "branch": "resident-evil-4-ultimate-hd-edition",
+    "exe_path": "Resident Evil 4/bio4.exe"
+  },
+  {
+    "branch": "resident-evil-5",
+    "exe_path": "Resident Evil 5/re5dx9.exe"
+  },
+  {
+    "branch": "resident-evil-6",
+    "exe_path": "Resident Evil 6/BH6.exe"
+  },
+  {
+    "branch": "resident-evil-7-biohazard",
+    "exe_path": "Resident Evil 7 Biohazard/re7.exe"
+  },
+  {
+    "branch": "resident-evil-village",
+    "exe_path": "Resident Evil Village BIOHAZARD VILLAGE/re8.exe"
+  },
+  {
+    "branch": "risk-of-rain-2",
+    "exe_path": "Risk of Rain 2/Risk of Rain 2.exe"
+  },
+  {
+    "branch": "roblox",
+    "exe_path": [
+      "version-xxxxxxxx/RobloxPlayerBeta.exe",
+      "ROBLOX/Roblox.exe"
+    ]
+  },
+  {
+    "branch": "rune-dice",
+    "exe_path": "Rune Dice/Rune Dice.exe"
+  },
+  {
+    "branch": "runescape",
+    "exe_path": "win64/runescape.exe"
+  },
+  {
+    "branch": "shift-at-midnight",
+    "exe_path": "Shift At Midnight Demo/ShiftAtMidnight.exe"
+  },
+  {
+    "branch": "skate",
+    "exe_path": "skate/skate.exe"
+  },
+  {
+    "branch": "stalzone",
+    "exe_path": "bin/stalcraftw.exe"
+  },
+  {
+    "branch": "street-fighter-6",
+    "exe_path": "Street Fighter 6/StreetFighter6.exe"
+  },
+  {
+    "branch": "storm-lancers",
+    "exe_path": "Storm Lancers Demo/StormLancersDemo.exe"
+  },
+  {
+    "branch": "summoners-war",
+    "exe_path": "Summoners War/SummonersWar.exe"
+  },
+  {
+    "branch": "terminull-brigade",
+    "exe_path": "Win64/Rouge-Win64-Shipping.exe"
+  },
+  {
+    "branch": "the-binding-of-isaac-rebirth",
+    "exe_path": "The Binding of Isaac Rebirth/isaac-ng.exe"
+  },
+  {
+    "branch": "the-elder-scrolls-online",
+    "exe_path": "The Elder Scrolls Online/game/client/eso64.exe"
+  },
+  {
+    "branch": "the-mound-omen-of-cthulhu",
+    "exe_path": "Win64/TheMound-Win64-Shipping.exe"
+  },
+  {
+    "branch": "the-witcher-3-wild-hunt",
+    "exe_path": "x64_dx12/witcher3.exe"
+  },
+  {
+    "branch": "torchlight-infinite",
+    "exe_path": "Win64/Torchlight_Infinite.exe"
+  },
+  {
+    "branch": "valorant",
+    "exe_path": "Win64/VALORANT-Win64-Shipping.exe"
+  },
+  {
+    "branch": "vindictus",
+    "exe_path": "Vindictus/Vindictus_x64.exe"
+  },
+  {
+    "branch": "umamusume-pretty-derby",
+    "exe_path": "UmamusumePrettyDerby/UmamusumePrettyDerby.exe"
+  },
+  {
+    "branch": "warframe",
+    "exe_path": "warframe.exe"
+  },
+  {
+    "branch": "war-thunder",
+    "exe_path": "win64/aces.exe"
+  },
+  {
+    "branch": "where-winds-meet",
+    "exe_path": [
+      "Win64r/wwm.exe",
+      "Win64/wwm.exe"
+    ]
+  },
+  {
+    "branch": "wizard101",
+    "exe_path": "Wizard101/Wizard101.exe"
+  },
+  {
+    "branch": "world-of-tanks-heat",
+    "exe_path": "WoT HEAT/wgcs_api.exe"
+  },
+  {
+    "branch": "world-of-warcraft-forever",
+    "exe_path": "World of Warcraft/_forever_/Wow.exe"
+  },
+  {
+    "branch": "world-of-warcraft-midnight",
+    "exe_path": "World of Warcraft/_retail_/Wow.exe"
+  },
+  {
+    "branch": "wuthering-waves",
+    "exe_path": "Win64/Wuthering Waves.exe"
+  },
+  {
+    "branch": "yu-gi-oh-master-duel",
+    "exe_path": "Yu-Gi-Oh! Master Duel/masterduel.exe"
+  },
+  {
+    "branch": "zenless-zone-zero",
+    "exe_path": "ZenlessZoneZero Game/ZenlessZoneZero.exe"
+  },
+  {
+    "branch": "2xko",
+    "exe_path": "Win64/Lion-Win64-Shipping.exe"
+  }
+]
