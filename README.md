@@ -15,8 +15,8 @@ Công cụ siêu nhẹ (~6 KB) giúp giả lập tiến trình game trên Window
 
 ### Cách 2: Chạy trực tiếp bằng Launcher cục bộ (tự tra Discord `detectable` API)
 Nếu bạn đã clone/tải nhánh `main` về máy Windows, chỉ cần mở đúp **`run-quest.bat`** (hoặc chạy `scripts/run-quest.ps1`):
-- Nhập tên game của Quest (ví dụ: `Valorant`, `Where Winds Meet`).
-- Script tự tra cứu danh sách game công khai của Discord (`https://discord.com/api/v9/applications/detectable`), biên dịch `src/timer.cs`, tạo đúng thư mục + file `.exe` trong `%TEMP%`, chạy đếm ngược và tự động dọn dẹp sau khi đóng.
+- Hỗ trợ **Live Autocomplete** ngay khi đang gõ tên game (dùng phím `↑` / `↓` + `Enter` để chọn, `Tab` để điền tên), hỗ trợ viết tắt (như `lol`, `hsr`, `zzz`), nhiều từ khóa, và tự gợi ý gần đúng (fuzzy) khi gõ sai chính tả.
+- Script tự tra cứu danh sách game công khai của Discord (`https://discord.com/api/v9/applications/detectable`) kết hợp `games.json`, biên dịch `src/timer.cs`, tạo đúng thư mục + file `.exe` trong `%TEMP%`, chạy đếm ngược và tự động dọn dẹp sau khi đóng.
 - Hỗ trợ truyền tham số nhanh qua PowerShell:
   ```powershell
   .\scripts\run-quest.ps1 -Game "Valorant" -Minutes 15
