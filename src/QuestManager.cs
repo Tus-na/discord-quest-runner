@@ -50,6 +50,7 @@ namespace DiscordQuestRunner {
 
         private readonly string _repoRoot;
         private readonly string _workRoot;
+        private readonly string _gamesRoot;
         private readonly string _cacheFile;
         private readonly string _localGamesFile;
         private readonly string _timerSource;
@@ -67,7 +68,7 @@ namespace DiscordQuestRunner {
         private Button _btnOpenDiscord;
         private Button _btnEndTask;
         private Button _btnEndAll;
-        private Button _btnClearDone;
+        private Button _btnCleanGames;
         private ListView _lvRunning;
         private Label _lblStatus;
 
@@ -84,6 +85,7 @@ namespace DiscordQuestRunner {
             }
 
             _workRoot = Path.Combine(Path.GetTempPath(), "discord-quest-runner");
+            _gamesRoot = Path.Combine(_workRoot, "Games");
             _cacheFile = Path.Combine(_workRoot, "detectable.json");
             _localGamesFile = Path.Combine(_repoRoot, "games.json");
             _timerSource = Path.Combine(_repoRoot, "src\\timer.cs");
@@ -181,7 +183,7 @@ namespace DiscordQuestRunner {
             _numMinutes.Width = 110;
             _numMinutes.Minimum = 1;
             _numMinutes.Maximum = 1440;
-            _numMinutes.Value = 15;
+            _numMinutes.Value = 20;
             _numMinutes.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
             _btnStart = new Button();
@@ -251,15 +253,15 @@ namespace DiscordQuestRunner {
             _btnEndAll.Dock = DockStyle.Left;
             _btnEndAll.Click += delegate { EndAllTasks(); };
 
-            _btnClearDone = new Button();
-            _btnClearDone.Text = "Clear Finished";
-            _btnClearDone.Width = 120;
-            _btnClearDone.Dock = DockStyle.Right;
-            _btnClearDone.Click += delegate { ClearFinishedRows(); };
+            _btnCleanGames = new Button();
+            _btnCleanGames.Text = "Clean Games";
+            _btnCleanGames.Width = 115;
+            _btnCleanGames.Dock = DockStyle.Right;
+            _btnCleanGames.Click += delegate { CleanGamesFolder(); };
 
             actionBar.Controls.Add(_btnEndAll);
             actionBar.Controls.Add(_btnEndTask);
-            actionBar.Controls.Add(_btnClearDone);
+            actionBar.Controls.Add(_btnCleanGames);
 
             grpRunning.Controls.Add(_lvRunning);
             grpRunning.Controls.Add(actionBar);
@@ -267,11 +269,15 @@ namespace DiscordQuestRunner {
             Controls.Add(grpRunning);
             Controls.Add(grpAdd);
             Controls.Add(topPanel);
+            ActiveControl = _txtSearch;
 
             Load += delegate {
                 EnsureDirectory(_workRoot);
                 AutoLaunchDiscordAsync();
                 LoadGamesAsync(false);
+            };
+            Shown += delegate {
+                _txtSearch.Focus();
             };
             FormClosing += QuestManagerForm_FormClosing;
         }
@@ -638,15 +644,22 @@ namespace DiscordQuestRunner {
             int mins = (int)_numMinutes.Value;
             try {
                 EnsureBaseTimer();
-                string runDir = Path.Combine(_workRoot, "run_" + Guid.NewGuid().ToString("N").Substring(0, 8));
-                string targetExe = Path.Combine(runDir, exeOpt.RelativePath);
+                string targetExe = Path.Combine(_gamesRoot, exeOpt.RelativePath);
                 string targetParent = Path.GetDirectoryName(targetExe);
                 EnsureDirectory(targetParent);
-                File.Copy(_baseTimerExe, targetExe, true);
+                bool needsCopy = !File.Exists(targetExe) ||
+                    File.GetLastWriteTimeUtc(_baseTimerExe) > File.GetLastWriteTimeUtc(targetExe);
+                if (needsCopy) {
+                    try {
+                        File.Copy(_baseTimerExe, targetExe, true);
+                    } catch (IOException) {
+                        if (!File.Exists(targetExe)) throw;
+                    }
+                }
 
-                ProcessStartInfo psi = new ProcessStartInfo(targetExe, "--headless " + mins);
+                ProcessStartInfo psi = new ProcessStartInfo(targetExe, "--minimized " + mins);
+                psi.WorkingDirectory = targetParent;
                 psi.UseShellExecute = false;
-                psi.CreateNoWindow = true;
                 Process proc = Process.Start(psi);
 
                 DateTime endUtc = DateTime.UtcNow.AddMinutes(mins);
@@ -660,7 +673,7 @@ namespace DiscordQuestRunner {
                     GameName = g.Name,
                     ExeName = exeOpt.RelativePath,
                     Pid = proc.Id,
-                    RunDir = runDir,
+                    RunDir = _gamesRoot,
                     Proc = proc,
                     EndTimeUtc = endUtc,
                     CleanedUp = false,
@@ -679,9 +692,13 @@ namespace DiscordQuestRunner {
 
         private void UpdateRunningQuests() {
             DateTime now = DateTime.UtcNow;
-            for (int i = 0; i < _runningQuests.Count; i++) {
+            for (int i = _runningQuests.Count - 1; i >= 0; i--) {
                 RunningQuest rq = _runningQuests[i];
-                if (rq.CleanedUp) continue;
+                if (rq.CleanedUp) {
+                    _lvRunning.Items.Remove(rq.Row);
+                    _runningQuests.RemoveAt(i);
+                    continue;
+                }
 
                 bool exited = false;
                 try {
@@ -691,11 +708,10 @@ namespace DiscordQuestRunner {
                 }
 
                 if (exited) {
-                    rq.Row.SubItems[3].Text = "00:00";
-                    if (rq.Row.SubItems[4].Text == "Running") {
-                        rq.Row.SubItems[4].Text = "Done";
-                    }
                     CleanupQuestDir(rq);
+                    _lvRunning.Items.Remove(rq.Row);
+                    _runningQuests.RemoveAt(i);
+                    SetStatus(string.Format("Finished '{0}' (PID {1}) and removed from list.", rq.GameName, rq.Pid));
                 } else {
                     TimeSpan rem = rq.EndTimeUtc - now;
                     if (rem.TotalSeconds < 0) rem = TimeSpan.Zero;
@@ -706,25 +722,19 @@ namespace DiscordQuestRunner {
 
         private void EndSelectedTasks() {
             if (_lvRunning.SelectedItems.Count == 0) return;
+            List<RunningQuest> targets = new List<RunningQuest>();
             foreach (ListViewItem item in _lvRunning.SelectedItems) {
                 RunningQuest rq = item.Tag as RunningQuest;
-                if (rq != null) StopQuest(rq);
+                if (rq != null) targets.Add(rq);
+            }
+            foreach (RunningQuest rq in targets) {
+                StopQuest(rq);
             }
         }
 
         private void EndAllTasks() {
-            for (int i = 0; i < _runningQuests.Count; i++) {
-                StopQuest(_runningQuests[i]);
-            }
-        }
-
-        private void ClearFinishedRows() {
             for (int i = _runningQuests.Count - 1; i >= 0; i--) {
-                RunningQuest rq = _runningQuests[i];
-                if (rq.CleanedUp) {
-                    _lvRunning.Items.Remove(rq.Row);
-                    _runningQuests.RemoveAt(i);
-                }
+                StopQuest(_runningQuests[i]);
             }
         }
 
@@ -737,19 +747,40 @@ namespace DiscordQuestRunner {
                 }
             } catch {
             }
-            rq.Row.SubItems[3].Text = "00:00";
-            rq.Row.SubItems[4].Text = "Stopped";
             CleanupQuestDir(rq);
+            _lvRunning.Items.Remove(rq.Row);
+            _runningQuests.Remove(rq);
+            SetStatus(string.Format("Stopped '{0}' (PID {1}).", rq.GameName, rq.Pid));
         }
 
         private void CleanupQuestDir(RunningQuest rq) {
             if (rq.CleanedUp) return;
             rq.CleanedUp = true;
+        }
+
+        private void CleanGamesFolder() {
+            if (_runningQuests.Count > 0) {
+                MessageBox.Show("Please stop all running quest processes before cleaning the Games folder.",
+                    "Discord Quest Manager", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             try {
-                if (Directory.Exists(rq.RunDir)) {
-                    Directory.Delete(rq.RunDir, true);
+                int removed = 0;
+                if (Directory.Exists(_gamesRoot)) {
+                    Directory.Delete(_gamesRoot, true);
+                    removed++;
                 }
-            } catch {
+                if (Directory.Exists(_workRoot)) {
+                    string[] oldRuns = Directory.GetDirectories(_workRoot, "run_*");
+                    foreach (string dir in oldRuns) {
+                        Directory.Delete(dir, true);
+                        removed++;
+                    }
+                }
+                SetStatus(removed > 0 ? "Cleaned Games folder." : "Games folder is already clean.");
+            } catch (Exception ex) {
+                MessageBox.Show("Could not clean Games folder: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -772,17 +803,106 @@ namespace DiscordQuestRunner {
             }
         }
 
-        private void EnsureBaseTimer() {
-            if (!File.Exists(_timerSource)) {
-                throw new FileNotFoundException("Cannot find timer source: " + _timerSource);
+        private static readonly string EmbeddedTimerSource =
+@"using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+class HiddenForm : Form {
+    protected override bool ShowWithoutActivation {
+        get { return true; }
+    }
+}
+
+class Program {
+    static void Main(string[] args) {
+        int mins = 20;
+        bool headless = false;
+        bool minimized = false;
+
+        for (int i = 0; i < args.Length; i++) {
+            string a = args[i].Trim();
+            if (string.Equals(a, ""--headless"", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(a, ""-headless"", StringComparison.OrdinalIgnoreCase)) {
+                headless = true;
+            } else if (string.Equals(a, ""--minimized"", StringComparison.OrdinalIgnoreCase) ||
+                       string.Equals(a, ""-minimized"", StringComparison.OrdinalIgnoreCase)) {
+                minimized = true;
+            } else {
+                int m;
+                if (int.TryParse(a, out m) && m > 0) {
+                    mins = m;
+                }
             }
+        }
+
+        int s = mins * 60;
+
+        Form f = headless ? (Form)new HiddenForm() : new Form();
+        f.Text = ""Quest Timer"";
+
+        Label l = null;
+        if (headless) {
+            f.FormBorderStyle = FormBorderStyle.None;
+            f.ShowInTaskbar = true;
+            f.StartPosition = FormStartPosition.Manual;
+            f.Location = new Point(-32000, -32000);
+            f.Size = new Size(1, 1);
+            f.Opacity = 0;
+        } else {
+            f.Size = new Size(220, 110);
+            f.StartPosition = FormStartPosition.CenterScreen;
+            f.FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            f.TopMost = !minimized;
+            if (minimized) {
+                f.WindowState = FormWindowState.Minimized;
+            }
+
+            l = new Label {
+                Text = string.Format(""{0:D2}:00"", mins),
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font(""Segoe UI"", 22, FontStyle.Bold)
+            };
+            f.Controls.Add(l);
+        }
+
+        var t = new System.Windows.Forms.Timer { Interval = 1000 };
+        t.Tick += (o, e) => {
+            s--;
+            if (l != null) {
+                l.Text = string.Format(""{0:D2}:{1:D2}"", s / 60, s % 60);
+            }
+            if (s <= 0) {
+                t.Stop();
+                f.Close();
+            }
+        };
+        t.Start();
+        Application.Run(f);
+    }
+}";
+
+        private void EnsureBaseTimer() {
+            EnsureDirectory(_workRoot);
+            string sourcePath = _timerSource;
+            bool usingEmbedded = !File.Exists(sourcePath);
+
             bool needsBuild = !File.Exists(_baseTimerExe);
             if (!needsBuild) {
-                if (File.GetLastWriteTimeUtc(_timerSource) > File.GetLastWriteTimeUtc(_baseTimerExe)) {
+                DateTime refTime = usingEmbedded
+                    ? File.GetLastWriteTimeUtc(Application.ExecutablePath)
+                    : File.GetLastWriteTimeUtc(sourcePath);
+                if (refTime > File.GetLastWriteTimeUtc(_baseTimerExe)) {
                     needsBuild = true;
                 }
             }
             if (!needsBuild) return;
+
+            if (usingEmbedded) {
+                sourcePath = Path.Combine(_workRoot, "timer_embedded.cs");
+                File.WriteAllText(sourcePath, EmbeddedTimerSource, Encoding.UTF8);
+            }
 
             string csc = "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe";
             if (!File.Exists(csc)) csc = "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\csc.exe";
@@ -790,10 +910,9 @@ namespace DiscordQuestRunner {
                 throw new Exception("Cannot find csc.exe (.NET Framework 4.x).");
             }
 
-            EnsureDirectory(_workRoot);
             ProcessStartInfo psi = new ProcessStartInfo(csc,
                 string.Format("/nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll \"/out:{0}\" \"{1}\"",
-                    _baseTimerExe, _timerSource));
+                    _baseTimerExe, sourcePath));
             psi.UseShellExecute = false;
             psi.CreateNoWindow = true;
             Process p = Process.Start(psi);

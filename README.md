@@ -6,26 +6,24 @@ Công cụ siêu nhẹ trên Windows giúp giả lập tiến trình game để 
 
 ## Cách sử dụng
 
-1. Bấm **Code** → **Download ZIP** (hoặc `git clone`) nhánh `main` về máy Windows và giải nén.
-2. Mở đúp file **`run-quest.bat`** lần đầu để tự biên dịch ra **`QuestManager.exe`** và mở giao diện **Discord Quest Manager**. Từ các lần sau bạn có thể mở đúp thẳng **`QuestManager.exe`** (không cần `.bat` hay cửa sổ terminal).
-3. Trên giao diện **Discord Quest Manager**:
-   - Tự động kiểm tra và mở Discord nếu chưa chạy (hoặc bấm **Open Discord / Quests**).
-   - Gõ tên game của Quest (tìm kiếm C# siêu nhanh, hỗ trợ viết tắt như `lol`, `hsr`, `zzz` và gợi ý gần đúng):
-     - Chọn file `.exe` và số phút (mặc định `15`), bấm **Start Quest (Background)** để chạy ngầm hoàn toàn (không hiện cửa sổ đồng hồ con).
-   - Theo dõi các tiến trình đang chạy ở danh sách bên dưới và bấm **End Task** / **End All** để dừng bất cứ lúc nào mà không cần mở Task Manager.
+### Cách 1: Tải file `QuestManager.exe` (Khuyên dùng - 1 file duy nhất)
+1. Vào mục [**Releases**](../../releases/latest) và tải file **`QuestManager.exe`**.
+2. Mở đúp **`QuestManager.exe`** (giao diện sẽ tự mở và có nút **Open Discord / Quests**).
+3. Gõ tên game của Quest vào ô tìm kiếm (hỗ trợ tìm nhanh, viết tắt như `lol`, `hsr`, `zzz`, và gợi ý gần đúng khi gõ sai).
+4. Chọn file `.exe` tương ứng, giữ mặc định **20 phút** (hoặc chỉnh lại) rồi bấm chạy:
+   - Cửa sổ `Quest Timer` tự thu nhỏ xuống taskbar để Discord nhận diện mà không che màn hình.
+   - Theo dõi tiến trình đang chạy ngay trong danh sách, có nút **End Task** / **End All**.
+   - Task chạy xong hoặc bị dừng sẽ tự xóa khỏi danh sách; khi cần dọn thư mục `%TEMP%\discord-quest-runner\Games`, bấm **Clean Games**.
 
-### Chạy nhanh bằng PowerShell
-```powershell
-.\scripts\run-quest.ps1 -Game "Valorant" -Minutes 15
-```
-Tham số hỗ trợ:
-- `-Game "<tên>"`: Tìm nhanh theo tên game.
-- `-Minutes <số>`: Số phút đếm ngược (mặc định `15`).
-- `-Refresh`: Tải lại dữ liệu mới nhất từ Discord `detectable` API (thay vì dùng cache 6 giờ).
-- `-ListOnly`: Chỉ liệt kê kết quả tìm kiếm mà không chạy đồng hồ.
+### Cách 2: Chạy từ mã nguồn
+1. Bấm **Code** → **Download ZIP** (hoặc `git clone`) nhánh `main` và giải nén.
+2. Mở đúp **`run-quest.bat`** (tự biên dịch `QuestManager.exe` bằng `csc.exe` có sẵn trên Windows và chạy), hoặc dùng CLI PowerShell:
+   ```powershell
+   .\scripts\run-quest.ps1 -Game "Valorant" -Minutes 20
+   ```
 
 ## Cơ chế hoạt động & Bảo mật
 
 - Tra cứu danh sách game công khai từ Discord API (`https://discord.com/api/v9/applications/detectable`) kết hợp dữ liệu dự phòng từ [`games.json`](games.json).
-- Tự động biên dịch file mã nguồn mở [`src/timer.cs`](src/timer.cs) bằng `csc.exe` có sẵn trên Windows (.NET Framework 4.x), không phụ thuộc thư viện ngoài.
-- Tự tạo đúng cấu trúc thư mục + file `.exe` trong `%TEMP%\discord-quest-runner`, không kết nối tới token tài khoản Discord, không sửa đổi client Discord.
+- File `QuestManager.exe` trong mỗi bản Release được biên dịch tự động trực tiếp từ [`src/QuestManager.cs`](src/QuestManager.cs) qua **GitHub Actions** trên máy chủ Windows của GitHub.
+- Không đọc token tài khoản Discord, không sửa đổi client Discord.

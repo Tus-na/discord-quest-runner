@@ -684,9 +684,9 @@ if ($exeOptions.Count -gt 1) {
 }
 
 if ($Minutes -le 0) {
-    $minInput = Read-Host "Nhap so phut dem nguoc [mac dinh: 15]"
+    $minInput = Read-Host "Nhap so phut dem nguoc [mac dinh: 20]"
     if ([string]::IsNullOrWhiteSpace($minInput)) {
-        $Minutes = 15
+        $Minutes = 20
     }
     else {
         $parsedMin = 0
