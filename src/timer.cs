@@ -1,11 +1,38 @@
 using System;
 using System.Drawing;
+using System.Threading;
 using System.Windows.Forms;
 
 class Program {
     static void Main(string[] args) {
-        int m;
-        int mins = (args.Length > 0 && int.TryParse(args[0], out m) && m > 0) ? m : 15;
+        int mins = 15;
+        bool headless = false;
+
+        for (int i = 0; i < args.Length; i++) {
+            string a = args[i].Trim();
+            if (string.Equals(a, "--headless", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(a, "-headless", StringComparison.OrdinalIgnoreCase)) {
+                headless = true;
+            } else {
+                int m;
+                if (int.TryParse(a, out m) && m > 0) {
+                    mins = m;
+                }
+            }
+        }
+
+        if (headless) {
+            // Run silently in the background without any UI window.
+            long totalMs = (long)mins * 60L * 1000L;
+            const int chunkMs = 1000;
+            while (totalMs > 0) {
+                int sleepMs = totalMs > chunkMs ? chunkMs : (int)totalMs;
+                Thread.Sleep(sleepMs);
+                totalMs -= sleepMs;
+            }
+            return;
+        }
+
         int s = mins * 60;
 
         var f = new Form {

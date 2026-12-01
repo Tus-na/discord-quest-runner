@@ -7,11 +7,12 @@ Công cụ siêu nhẹ trên Windows giúp giả lập tiến trình game để 
 ## Cách sử dụng
 
 1. Bấm **Code** → **Download ZIP** (hoặc `git clone`) nhánh `main` về máy Windows và giải nén.
-2. Mở đúp file **`run-quest.bat`** (hoặc chạy `.\scripts\run-quest.ps1` bằng PowerShell).
-3. Gõ tên game của Quest (hỗ trợ **Live Autocomplete**, viết tắt như `lol`, `hsr`, `zzz`, và gợi ý gần đúng khi gõ sai chính tả):
-   - Dùng phím `↑` / `↓` để chọn game, `Tab` để điền tên, `Enter` để xác nhận.
-   - Chọn file `.exe` (nếu game có nhiều đường dẫn) và nhập số phút đếm ngược (mặc định `15`).
-4. Một cửa sổ đồng hồ nhỏ (`220x110 px`) sẽ hiện ra, tự động đóng khi hết giờ và tự dọn sạch thư mục tạm trong `%TEMP%` (bạn cũng có thể bấm `X` để tắt sớm bất cứ lúc nào).
+2. Mở đúp file **`run-quest.bat`** lần đầu để tự biên dịch ra **`QuestManager.exe`** và mở giao diện **Discord Quest Manager**. Từ các lần sau bạn có thể mở đúp thẳng **`QuestManager.exe`** (không cần `.bat` hay cửa sổ terminal).
+3. Trên giao diện **Discord Quest Manager**:
+   - Tự động kiểm tra và mở Discord nếu chưa chạy (hoặc bấm **Open Discord / Quests**).
+   - Gõ tên game của Quest (tìm kiếm C# siêu nhanh, hỗ trợ viết tắt như `lol`, `hsr`, `zzz` và gợi ý gần đúng):
+     - Chọn file `.exe` và số phút (mặc định `15`), bấm **Start Quest (Background)** để chạy ngầm hoàn toàn (không hiện cửa sổ đồng hồ con).
+   - Theo dõi các tiến trình đang chạy ở danh sách bên dưới và bấm **End Task** / **End All** để dừng bất cứ lúc nào mà không cần mở Task Manager.
 
 ### Chạy nhanh bằng PowerShell
 ```powershell
